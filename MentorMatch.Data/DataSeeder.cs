@@ -173,6 +173,28 @@ namespace MentorMatch.Data
                 // TODO: Une demande terminée sans mentor
                 // TODO: Ajouter une demande terminée avec mentor (ex.: complétée par Marc)
 
+                new DemandeMentorat
+                {
+                    Titre = "MentoraTermineeSansMentor",
+                    Description = "description",
+                    NumeroEtudiant = "9876543",
+                    Domaine = DomaineCompetence.Conception,
+                    DateFin = dateAujourdhui.AddDays(-21),
+                    EtudiantMentorId = null
+
+                },
+
+                new DemandeMentorat
+                {
+                    Titre = "MentoraTermineeAvMentor",
+                    Description = "description",
+                    NumeroEtudiant = "7654987",
+                    Domaine = DomaineCompetence.Conception,
+                    DateFin = dateAujourdhui.AddDays(-99),
+                    EtudiantMentorId = mentors[1].Id
+
+                },
+
                 // ========================================
                 // DEMANDES EN COURS (actives avec mentor assigné)
                 // ========================================
@@ -180,7 +202,46 @@ namespace MentorMatch.Data
                 // TODO: Créer 2 demandes en cours avec le même mentor assigné (ex.: assignées à Sophie)
                 // TODO: Créer 2 autres demandes en cours avec différents mentor assignés
 
+                new DemandeMentorat
+                {
+                    Titre = "MentoraAvMentor3_1",
+                    Description = "description",
+                    NumeroEtudiant = "7654987",
+                    Domaine = DomaineCompetence.Conception,
+                    DateFin = dateAujourdhui.AddDays(99),
+                    EtudiantMentorId = mentors[3].Id
 
+                },
+
+                new DemandeMentorat
+                {
+                    Titre = "MentoraAvMentor3_2",
+                    Description = "description",
+                    NumeroEtudiant = "7654987",
+                    Domaine = DomaineCompetence.Conception,
+                    DateFin = dateAujourdhui.AddDays(12),
+                    EtudiantMentorId = mentors[3].Id
+
+                },
+
+                new DemandeMentorat
+                {
+                    Titre = "MentoraAvMentor0",
+                    Description = "description",
+                    NumeroEtudiant = "9102837",
+                    Domaine = DomaineCompetence.LogiqueProg,
+                    DateFin = dateAujourdhui.AddDays(5),
+                    EtudiantMentorId = mentors[0].Id
+                },
+                new DemandeMentorat
+                {
+                    Titre = "MentoraAvMentor2",
+                    Description = "description",
+                    NumeroEtudiant = "9087162",
+                    Domaine = DomaineCompetence.BasesDeDonnees,
+                    DateFin = dateAujourdhui.AddDays(10),
+                    EtudiantMentorId = mentors[2].Id
+                }
             };
 
             _context.DemandesMentorat.AddRange(demandes);

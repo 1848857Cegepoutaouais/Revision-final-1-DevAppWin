@@ -34,6 +34,8 @@ namespace MentorMatch.Data.Data
         public void AjouterDemande(DemandeMentorat demande)
         {
             // TODO: Compléter
+            _context.DemandesMentorat.Add(demande);
+            _context.SaveChanges();
         }
 
         /// <summary>
@@ -44,6 +46,15 @@ namespace MentorMatch.Data.Data
         {
             // TODO: Compléter
             //  - Une demande assignée à un mentor ne peut pas être modifiée.
+            DemandeMentorat? demandeExist = _context.DemandesMentorat.Find(demande.Id);
+
+            if (demandeExist != null && demandeExist.EtudiantMentorId == null)
+            {
+                demandeExist = demande;
+
+                _context.DemandesMentorat.Update(demandeExist);
+                _context.SaveChanges();
+            }
         }
 
         public void SupprimerDemande(int id)
@@ -85,8 +96,7 @@ namespace MentorMatch.Data.Data
         {
             DateOnly aujourdhui = DateOnly.FromDateTime(DateTime.Now);
 
-            // TODO: Retirer return 0; et compléter
-            return 0;
+            return _context.DemandesMentorat.Count(date => aujourdhui <= date.DateFin && date.EtudiantMentorId == null);
         }
     }
 }

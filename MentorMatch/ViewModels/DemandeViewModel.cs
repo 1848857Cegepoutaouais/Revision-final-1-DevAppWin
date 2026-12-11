@@ -2,26 +2,40 @@
 using MentorMatch.Data.Models.TypesEnum;
 using MentorMatch.ViewModels.ViewModelsUtilitaires;
 using System;
+using System.ComponentModel.DataAnnotations;
+using System.Collections.ObjectModel;
+using System.ComponentModel.DataAnnotations;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace MentorMatch.ViewModels
 {
-    public class DemandeViewModel : BaseViewModel
+    public class DemandeViewModel : ValidableViewModel
     {
         private readonly DemandeMentorat _demande;
 
         public DemandeViewModel(DemandeMentorat demande)
         {
             _demande = demande;
+
+            _errors.Add(nameof(Titre), new ObservableCollection<ValidationResult>());
+            _errors.Add(nameof(Description), new ObservableCollection<ValidationResult>());
+            _errors.Add(nameof(NumeroEtudiant), new ObservableCollection<ValidationResult>());
+
+            Validate(Titre, nameof(Titre));
+            Validate(Description, nameof(Description));
+            Validate(NumeroEtudiant, nameof(NumeroEtudiant));
         }
 
         public int Id => _demande.Id;
 
+        [Required(ErrorMessage = "Le titre est obligatoire.")]
+        [StringLength(100, MinimumLength = 5, ErrorMessage = "Le titre doit contenir entre 5 et 100 caractères.")]
         public string Titre
         {
             get => _demande.Titre;
             set
             {
-                if (_demande.Titre != value)
+                if (_demande.Titre != value && Validate(value))
                 {
                     _demande.Titre = value;
                     RaisePropertyChanged();
@@ -29,12 +43,14 @@ namespace MentorMatch.ViewModels
             }
         }
 
+        [Required(ErrorMessage = "La description est obligatoire.")]
+        [StringLength(500, MinimumLength = 10, ErrorMessage = "La description doit contenir entre 10 et 500 caractères.")]
         public string Description
         {
             get => _demande.Description;
             set
             {
-                if (_demande.Description != value)
+                if (_demande.Description != value && Validate(value))
                 {
                     _demande.Description = value;
                     RaisePropertyChanged();
@@ -42,12 +58,15 @@ namespace MentorMatch.ViewModels
             }
         }
 
+        [Required(ErrorMessage = "Le numéro étudiant est obligatoire.")]
+        [StringLength(7, MinimumLength = 7, ErrorMessage = "Le numéro étudiant doit contenir exactement 7 chiffres.")]
+        [RegularExpression(@"[0-9]", ErrorMessage = "Le numéro étudiant ne peut contenir que des chiffres.")]
         public string NumeroEtudiant
         {
             get => _demande.NumeroEtudiant;
             set
             {
-                if (_demande.NumeroEtudiant != value)
+                if (_demande.NumeroEtudiant != value && Validate(value))
                 {
                     _demande.NumeroEtudiant = value;
                     RaisePropertyChanged();
